@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Play, ArrowRight } from "lucide-react";
-import hero_image from "../assets/img/hero_image.png";
-import logoGraphic from "../assets/img/logo_sin_chacu.png";
+import hero_image from "../assets/img/hero_image.webp";
+import logoGraphic from "../assets/img/logo_sin_chacu.webp";
 
 export default function HeroSection() {
   return (
@@ -11,6 +11,11 @@ export default function HeroSection() {
           src={hero_image?.src || hero_image}
           alt="Premium modern gym interior with dramatic lighting"
           className="w-full h-full object-cover opacity-30"
+          fetchPriority="high"
+          loading="eager"
+          decoding="sync"
+          width="1920"
+          height="1080"
         />
         <div className="absolute inset-0 bg-linear-to-b from-[#1c1c1c]/60 via-[#1c1c1c]/40 to-[#1c1c1c]" />
         <div className="absolute inset-0 bg-linear-to-r from-[#1c1c1c]/80 via-transparent to-[#1c1c1c]/80" />
@@ -38,6 +43,9 @@ export default function HeroSection() {
               src={logoGraphic?.src || logoGraphic} 
               alt="ChacuGym Graphic" 
               className="relative z-10 w-24 h-24 md:w-32 md:h-32 object-contain drop-shadow-lg"
+              loading="eager"
+              width="128"
+              height="128"
             />
           </div>
         </motion.div>
@@ -87,6 +95,7 @@ export default function HeroSection() {
           </a>
           <a
             href="#showcase"
+            aria-label="Ver video de la plataforma"
             className="inline-flex items-center gap-3 px-8 py-4 text-white/80 hover:text-white font-medium transition-colors duration-300"
           >
             <span className="flex items-center justify-center w-10 h-10 rounded-full border border-[#27272a] bg-[#242424]/60 backdrop-blur-sm">

@@ -59,3 +59,23 @@
 body {
   @apply bg-background text-text-main font-sans antialiased transition-colors duration-200;
 }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1c1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d5f43;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
