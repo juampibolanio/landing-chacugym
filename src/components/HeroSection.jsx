@@ -1,11 +1,15 @@
-import { motion } from "framer-motion";
-import { Play, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import hero_image from "../assets/img/hero_image.webp";
 import logoGraphic from "../assets/img/logo_sin_chacu.webp";
+import { useState } from "react";
+import ContactModal from "./ContactModal";
 
 export default function HeroSection() {
+  const [isContactOpen, setIsContactOpen] = useState(false);
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         <img
           src={hero_image?.src || hero_image}
@@ -82,9 +86,9 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.9 }}
           className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <a
-            href="#cta"
-            className="group relative inline-flex items-center gap-2 px-8 py-4 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-all duration-300 shadow-lg shadow-[#2d5f43]/20 hover:shadow-[#2d5f43]/30"
+          <button
+            onClick={() => setIsContactOpen(true)}
+            className="group relative inline-flex items-center justify-center gap-2 px-8 h-14 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-all duration-300 shadow-lg shadow-[#2d5f43]/20 hover:shadow-[#2d5f43]/30"
           >
             Solicitar Demo
             <ArrowRight
@@ -92,17 +96,7 @@ export default function HeroSection() {
               className="group-hover:translate-x-1 transition-transform"
             />
             <span className="absolute inset-0 rounded-xl border border-[#2d5f43]/50 animate-pulse opacity-50" />
-          </a>
-          <a
-            href="#showcase"
-            aria-label="Ver video de la plataforma"
-            className="inline-flex items-center gap-3 px-8 py-4 text-white/80 hover:text-white font-medium transition-colors duration-300"
-          >
-            <span className="flex items-center justify-center w-10 h-10 rounded-full border border-[#27272a] bg-[#242424]/60 backdrop-blur-sm">
-              <Play size={14} className="ml-0.5" />
-            </span>
-            Ver Preview
-          </a>
+          </button>
         </motion.div>
 
         <motion.div
@@ -113,5 +107,10 @@ export default function HeroSection() {
         />
       </div>
     </section>
+
+      <AnimatePresence>
+        <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      </AnimatePresence>
+    </>
   );
 }

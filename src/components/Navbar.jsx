@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import ContactModal from "./ContactModal";
 
 const navLinks = [
   { label: "Características", href: "#características" },
@@ -11,6 +12,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -51,12 +53,12 @@ export default function Navbar() {
             </div>
 
             <div className="hidden md:flex items-center gap-4">
-              <a
-                href="#demo"
+              <button
+                onClick={() => setIsContactOpen(true)}
                 className="text-sm font-medium text-white bg-[#2d5f43] hover:bg-[#244f36] px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg shadow-[#2d5f43]/20 hover:shadow-[#2d5f43]/40"
               >
                 Solicitar Demo
-              </a>
+              </button>
             </div>
 
             <button
@@ -90,17 +92,23 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="pt-6 border-t border-[#27272a]">
-                <a
-                  href="#demo"
-                  onClick={() => setMobileOpen(false)}
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setIsContactOpen(true);
+                  }}
                   className="block w-full text-center text-sm font-medium text-white bg-[#2d5f43] hover:bg-[#244f36] px-5 py-3 rounded-lg transition-all"
                 >
                   Solicitar Demo
-                </a>
+                </button>
               </div>
             </div>
           </motion.div>
         )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
       </AnimatePresence>
     </>
   );

@@ -1,8 +1,13 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import ContactModal from "./ContactModal";
 
 export default function CTASection() {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
   return (
+    <>
     <section id="demo" className="py-24 sm:py-32 bg-[#1c1c1c] relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-64 bg-[#2d5f43]/10 blur-[100px] rounded-full pointer-events-none" />
 
@@ -23,15 +28,20 @@ export default function CTASection() {
             Únete a decenas de negocios fitness que ya potencian su operativa con ChacuGym.
           </p>
 
-          <a
-            href="#signin"
+          <button
+            onClick={() => setIsContactOpen(true)}
             className="group inline-flex items-center gap-2 px-8 py-4 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-all duration-300 shadow-xl shadow-[#2d5f43]/20 hover:shadow-[#2d5f43]/40"
           >
             Comenzar Hoy
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-          </a>
+          </button>
         </motion.div>
       </div>
     </section>
+
+      <AnimatePresence>
+        <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      </AnimatePresence>
+    </>
   );
 }
