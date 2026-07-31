@@ -70,7 +70,7 @@ export default function ContactModal({ isOpen, onClose }) {
       >
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-full bg-black/40 text-white/60 hover:text-white hover:bg-black/80 transition-colors z-20"
+          className="absolute top-6 right-6 p-2 rounded-full bg-black/40 text-white/60 hover:text-white hover:bg-black/80 transition-colors z-20 cursor-pointer"
           aria-label="Cerrar modal"
         >
           <X size={20} />
@@ -92,7 +92,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <p className="text-[#a1a1aa] mb-6">Nos pondremos en contacto contigo lo antes posible al correo que nos proporcionaste.</p>
             <button
               onClick={onClose}
-              className="px-6 py-3 bg-[#242424] hover:bg-[#2a2a2a] text-white rounded-xl transition-colors font-medium border border-white/5"
+              className="px-6 py-3 bg-[#242424] hover:bg-[#2a2a2a] text-white rounded-xl transition-colors font-medium border border-white/5 cursor-pointer"
             >
               Cerrar
             </button>
@@ -155,7 +155,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="group flex items-center justify-center gap-2 w-full py-4 mt-2 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-lg shadow-[#2d5f43]/20"
+              className="group flex items-center justify-center gap-2 w-full py-4 mt-2 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-lg shadow-[#2d5f43]/20 cursor-pointer"
             >
               {status === "loading" ? (
                 <>

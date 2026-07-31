@@ -7,7 +7,7 @@ const features = [
   {
     id: 1,
     title: "Gestión de Socios",
-    description: "Rastrea miembros, planes, asistencia y progreso con precisión y elegancia.",
+    description: "Registrá socios con todos sus datos, controlá su estado (activo, suspendido, inactivo) y accedé a su historial completo desde cualquier dispositivo.",
     image: card1,
     icon: (
       <svg className="w-5 h-5 text-[#2d5f43]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -18,7 +18,7 @@ const features = [
   {
     id: 2,
     title: "Pagos y Membresías",
-    description: "Administra suscripciones, renovaciones y el historial de pagos sin problemas.",
+    description: "Registrá los pagos de tus socios indicando el método (efectivo, débito, crédito, transferencia o Mercado Pago). Creá planes con la duración que quieras y llevá el control de todas las suscripciones activas.",
     image: card2,
     icon: (
       <svg className="w-5 h-5 text-[#2d5f43]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -29,7 +29,7 @@ const features = [
   {
     id: 3,
     title: "Analíticas y Reportes",
-    description: "Visualiza el rendimiento del gimnasio con información clave en tiempo real.",
+    description: "Dashboard con ingresos del mes, comparación vs. el mes anterior, quién vence en los próximos días y la evolución de recaudación de los últimos 12 meses.",
     image: card3,
     icon: (
       <svg className="w-5 h-5 text-[#2d5f43]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -38,6 +38,19 @@ const features = [
     )
   }
 ];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      delay: i * 0.18,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  }),
+};
 
 export default function FeaturesSection() {
   return (
@@ -68,30 +81,38 @@ export default function FeaturesSection() {
           {features.map((feature, index) => (
             <motion.div
               key={feature.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="group relative rounded-3xl bg-[#111111]/80 border border-white/5 overflow-hidden hover:border-[#2d5f43]/30 transition-all duration-500 shadow-xl shadow-black/20"
+              custom={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={cardVariants}
+              whileHover={{ y: -6 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group relative rounded-3xl bg-[#111111]/80 border border-white/5 overflow-hidden hover:border-[#2d5f43]/40 transition-colors duration-500 shadow-xl shadow-black/20"
             >
-              <div className="relative h-64 overflow-hidden">
+
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(45,95,67,0.12) 0%, transparent 70%)" }} />
+
+              <div className="relative h-56 sm:h-64 overflow-hidden">
                 <div className="absolute inset-0 bg-linear-to-t from-[#111111]/90 via-[#111111]/40 to-transparent z-10" />
-                <img 
-                  src={feature.image?.src || feature.image} 
+                <img
+                  src={feature.image?.src || feature.image}
                   alt={feature.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100"
+                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100"
                   loading="lazy"
                   decoding="async"
                   width="400"
                   height="300"
                 />
-                <div className="absolute top-6 left-6 z-20 w-10 h-10 rounded-xl bg-[#1c1c1c]/80 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-lg shadow-black/50">
+                <div className="absolute top-6 left-6 z-20 w-10 h-10 rounded-xl bg-[#1c1c1c]/80 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-lg shadow-black/50
+                  group-hover:border-[#2d5f43]/40 group-hover:bg-[#2d5f43]/10 transition-all duration-300">
                   {feature.icon}
                 </div>
               </div>
-              
+
               <div className="p-8 pt-0 relative z-20">
-                <h3 className="text-xl font-bold text-white mb-3 tracking-tight">
+                <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-white transition-colors">
                   {feature.title}
                 </h3>
                 <p className="text-[#a1a1aa] text-sm leading-relaxed font-light">
