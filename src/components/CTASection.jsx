@@ -32,7 +32,7 @@ export default function CTASection() {
           </h2>
 
           <p className="text-[#a1a1aa] text-lg font-light mb-10 max-w-xl mx-auto">
-            Pedinos una demo y te mostramos cómo ChacuGym puede simplificar la gestión de tu gimnasio desde el primer día.
+            Aprovechá nuestra etapa inicial: Solo habilitaremos 5 gimnasios con setup bonificado y 30 días gratis. Escribinos para reservar tu lugar.
           </p>
 
           <motion.button
@@ -42,7 +42,7 @@ export default function CTASection() {
             transition={{ type: "spring", stiffness: 350, damping: 20 }}
             className="group inline-flex items-center gap-2 px-10 py-4 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-colors duration-300 shadow-xl shadow-[#2d5f43]/20 cursor-pointer"
           >
-            Comenzar Hoy
+            Reclamar Cupo
             <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform duration-200" />
           </motion.button>
         </motion.div>

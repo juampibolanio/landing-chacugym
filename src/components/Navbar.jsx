@@ -66,7 +66,7 @@ export default function Navbar() {
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
                 className="text-sm font-medium text-white bg-[#2d5f43] hover:bg-[#244f36] px-5 py-2.5 rounded-xl transition-colors duration-300 shadow-lg shadow-[#2d5f43]/20 hover:shadow-[#2d5f43]/40 cursor-pointer"
               >
-                Solicitar Demo
+                Reclamar Cupo
               </motion.button>
             </div>
 
@@ -117,7 +117,7 @@ export default function Navbar() {
                   }}
                   className="block w-full text-center text-sm font-medium text-white bg-[#2d5f43] hover:bg-[#244f36] px-5 py-3.5 rounded-xl transition-all cursor-pointer"
                 >
-                  Solicitar Demo
+                  Reclamar Cupo
                 </button>
               </motion.div>
             </div>

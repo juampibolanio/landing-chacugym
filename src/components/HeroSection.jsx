@@ -110,7 +110,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9 }}
-            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="mt-12 flex flex-col items-center justify-center gap-4"
           >
             <motion.button
               onClick={() => setIsContactOpen(true)}
@@ -119,13 +119,17 @@ export default function HeroSection() {
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
               className="group relative inline-flex items-center justify-center gap-2 px-8 h-14 bg-[#2d5f43] hover:bg-[#244f36] text-white font-medium rounded-xl transition-colors duration-300 shadow-lg shadow-[#2d5f43]/20 cursor-pointer"
             >
-              Solicitar Demo
+              Reclamar cupo
               <ArrowRight
                 size={16}
                 className="group-hover:translate-x-1 transition-transform"
               />
               <span className="absolute inset-0 rounded-xl border border-[#2d5f43]/50 animate-pulse opacity-50" />
             </motion.button>
+            
+            <p className="mt-2 text-sm text-[#a1a1aa] font-medium tracking-wide">
+              🔥 Por lanzamiento: Solo habilitaremos 5 gimnasios con configuración inicial bonificada y 30 días gratis.
+            </p>
           </motion.div>
 
 

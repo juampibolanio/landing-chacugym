@@ -76,8 +76,8 @@ export default function ContactModal({ isOpen, onClose }) {
           <X size={20} />
         </button>
 
-        <h3 className="text-3xl font-display font-bold text-white mb-2">Solicitar Demo</h3>
-        <p className="text-[#a1a1aa] mb-8">Déjanos tus datos y te contactaremos para mostrarte cómo ChacuGym puede transformar tu negocio.</p>
+        <h3 className="text-3xl font-display font-bold text-white mb-2">Reclamar Cupo</h3>
+        <p className="text-[#a1a1aa] mb-8">Déjanos tus datos. Te contactaremos en menos de 24hs para activarte la cuenta con los beneficios de lanzamiento.</p>
 
         {status === "success" ? (
           <motion.div 
