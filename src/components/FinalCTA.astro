@@ -1,0 +1,64 @@
+---
+import { CLAIM_SPOT_URL } from "../config/site";
+---
+
+<section
+  aria-labelledby="cta-final-heading"
+  class="relative overflow-hidden border-t border-white/[0.07] bg-obsidian py-20 sm:py-24 lg:py-28"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8 xl:px-10">
+    <div
+      data-reveal
+      class="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-sidebar px-6 py-14 text-center sm:px-10 sm:py-20 lg:px-16 lg:py-24"
+    >
+      <!-- Subtle top edge highlight & emerald ambient glow -->
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/65 to-transparent"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="cta-ambient-glow pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      ></div>
+      <img
+        src="/brand/chacugym-logo-white.png"
+        alt=""
+        width="512"
+        height="512"
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        class="pointer-events-none absolute top-1/2 left-1/2 w-[280px] -translate-x-1/2 -translate-y-1/2 select-none opacity-[0.045] mix-blend-screen sm:w-[360px]"
+      />
+
+      <div class="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
+        <p class="mb-4 text-[10px] font-medium uppercase tracking-[0.12em] text-text-main/78 text-balance sm:text-[11px] sm:tracking-[0.14em]">
+          <span class="text-text-main">ETAPA DE LANZAMIENTO</span>
+          <span class="mx-1.5 font-mono text-brand-accent" aria-hidden="true">/</span>
+          <span>5 CUPOS DISPONIBLES</span>
+        </p>
+
+        <h2
+          id="cta-final-heading"
+          class="max-w-[18ch] font-display text-[1.95rem] font-medium leading-[1.06] tracking-[-0.03em] text-text-main text-balance sm:text-[2.65rem] lg:text-[3.15rem]"
+        >
+          Sumá tu gimnasio y probalo.
+        </h2>
+
+        <p class="mt-4 max-w-[48ch] text-sm leading-relaxed text-text-muted sm:text-[15px]">
+          Solo habilitamos 5 gimnasios en esta etapa con configuración inicial
+          bonificada.
+        </p>
+
+        <a
+          href={CLAIM_SPOT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-tactile mt-8 inline-flex h-12 w-full items-center justify-center rounded-xl bg-cta-primary px-8 text-xs font-semibold uppercase tracking-[0.1em] text-cta-primary-ink hover:bg-cta-primary-hover sm:w-auto"
+        >
+          RECLAMAR CUPO
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,22 +1,26 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.jsx';
-import HeroSection from '../components/HeroSection.jsx';
-import FeaturesSection from '../components/FeaturesSection.jsx';
-import ShowcaseSection from '../components/ShowcaseSection.jsx';
-import BenefitsSection from '../components/BenefitsSection.jsx';
-import CTASection from '../components/CTASection.jsx';
-import Footer from '../components/Footer.jsx';
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import ValidationStrip from "../components/ValidationStrip.astro";
+import FeaturesBento from "../components/FeaturesBento.astro";
+import PlatformShowcase from "../components/PlatformShowcase";
+import BenefitsSection from "../components/BenefitsSection.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout title="ChacuGym | El Futuro de la Gestión de Gimnasios">
-	<main class="bg-[#1c1c1c]">
-		<Navbar client:load />
-		<HeroSection client:load />
-		<FeaturesSection client:load />
-		<ShowcaseSection client:load />
-		<BenefitsSection client:load />
-		<CTASection client:load />
-		<Footer client:load />
-	</main>
+<Layout>
+  <Navbar />
+  <main id="contenido-principal" tabindex="-1" class="outline-none">
+    <Hero />
+    <ValidationStrip />
+    <FeaturesBento />
+    <div data-reveal>
+      <PlatformShowcase client:visible />
+    </div>
+    <BenefitsSection />
+    <FinalCTA />
+  </main>
+  <Footer />
 </Layout>

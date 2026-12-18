@@ -1,0 +1,62 @@
+---
+const benefits = [
+  {
+    number: "01",
+    title: "Cero papel, en cualquier dispositivo",
+    description:
+      "Consultá socios, cuotas y vencimientos desde la PC de recepción o el celular.",
+  },
+  {
+    number: "02",
+    title: "Más retención, menos bajas por olvido",
+    description:
+      "Con alertas 5 días antes de cada vencimiento, recordás la renovación a tiempo.",
+  },
+  {
+    number: "03",
+    title: "Soporte los 7 días de la semana",
+    description:
+      "Estamos disponibles todos los días para acompañarte sin frenar tu operación.",
+  },
+] as const;
+---
+
+<section
+  id="beneficios"
+  class="scroll-mt-20 border-t border-white/[0.07] bg-obsidian py-20 sm:py-24 lg:scroll-mt-24 lg:py-28"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8 xl:px-10">
+    <!-- Section header -->
+    <div data-reveal class="max-w-2xl">
+      <p class="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-text-main/80 tabular-nums">
+        <span class="text-brand-accent">03 /</span>
+        <span class="font-sans">BENEFICIOS</span>
+      </p>
+
+      <h2 class="max-w-[22ch] font-display text-[1.85rem] font-medium leading-[1.08] tracking-[-0.03em] text-text-main text-balance sm:text-[2.35rem] lg:text-[2.85rem]">
+        Pensado para el ritmo real de un gimnasio
+      </h2>
+    </div>
+
+    <!-- Open 3-column layout separated by subtle hairlines -->
+    <div class="mt-12 divide-y divide-white/[0.08] border-y border-white/[0.08] lg:mt-14 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:border-y-0 lg:border-t lg:border-white/[0.08]">
+      {benefits.map((item, index) => (
+        <article
+          data-reveal
+          style={`--reveal-delay: ${index * 70}ms`}
+          class="py-7 first:pt-6 last:pb-6 lg:px-8 lg:py-10 lg:first:pl-0 lg:last:pr-0"
+        >
+          <p class="font-mono text-xs font-medium tracking-[0.12em] text-text-muted/75 tabular-nums">
+            {item.number}
+          </p>
+          <h3 class="mt-4 font-display text-lg font-medium tracking-[-0.02em] text-text-main sm:text-xl">
+            {item.title}
+          </h3>
+          <p class="mt-2.5 max-w-[34ch] text-sm leading-relaxed text-text-muted">
+            {item.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

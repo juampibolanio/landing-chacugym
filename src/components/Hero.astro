@@ -1,0 +1,80 @@
+---
+import { CLAIM_SPOT_URL } from "../config/site";
+import DashboardPreview from "./DashboardPreview.astro";
+---
+
+<section
+  id="inicio"
+  class="relative flex min-h-[100svh] flex-col overflow-x-clip bg-obsidian"
+>
+  <!-- Atmospheric emerald studio illumination -->
+  <div
+    class="hero-atmosphere-mobile pointer-events-none absolute inset-0 z-0 lg:hidden"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="hero-atmosphere-desktop pointer-events-none absolute inset-0 z-0 hidden lg:block"
+    aria-hidden="true"
+  ></div>
+  <img
+    src="/brand/chacugym-logo-white.png"
+    alt=""
+    width="512"
+    height="512"
+    aria-hidden="true"
+    fetchpriority="low"
+    decoding="async"
+    class="pointer-events-none absolute top-14 right-1/2 z-0 w-[260px] translate-x-1/2 select-none opacity-[0.06] mix-blend-screen sm:w-[340px] lg:top-1/2 lg:right-[-2%] lg:w-[540px] lg:translate-x-0 lg:-translate-y-1/2 lg:opacity-[0.075]"
+  />
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-end gap-6 px-5 pt-20 pb-6 sm:gap-7 sm:px-6 sm:pb-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-14 lg:px-8 xl:px-10 lg:pt-24 lg:pb-14">
+    <!-- Editorial copy & CTAs (semantic first; compact bottom anchor on mobile, left on desktop) -->
+    <div class="order-2 lg:order-1 lg:col-span-6">
+      <p class="mb-3 max-w-[34ch] text-[10px] font-medium uppercase leading-snug tracking-[0.1em] text-text-main/78 text-balance sm:max-w-none sm:text-[11px] sm:tracking-[0.12em] lg:mb-5 lg:tracking-[0.14em]">
+        <span class="text-text-main">LANZAMIENTO</span>
+        <span class="mx-1.5 font-mono text-brand-accent" aria-hidden="true">
+          /
+        </span>
+        <span>5 CUPOS CON SETUP BONIFICADO</span>
+      </p>
+
+      <h1 class="max-w-[19ch] font-display text-[1.75rem] font-medium leading-[1.06] tracking-[-0.03em] text-text-main text-balance sm:text-[2.25rem] lg:text-[2.95rem] xl:text-[3.35rem]">
+        Ordená socios, cuotas y vencimientos sin planillas ni papeles.
+      </h1>
+
+      <p class="mt-3 max-w-[46ch] text-[11px] font-medium uppercase leading-[1.55] tracking-[0.12em] text-text-main/68 sm:text-xs lg:mt-5">
+        GESTIÓN DE GIMNASIOS EN UNA SOLA PANTALLA: CONTROLÁ PAGOS, VENCIMIENTOS
+        A 5 DÍAS E INGRESOS DESDE CUALQUIER DISPOSITIVO.
+      </p>
+
+      <div class="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5 lg:mt-8">
+        <a
+          href={CLAIM_SPOT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-tactile inline-flex h-12 w-full items-center justify-center rounded-xl bg-cta-primary px-7 text-xs font-semibold uppercase tracking-[0.1em] text-cta-primary-ink hover:bg-cta-primary-hover sm:w-auto"
+        >
+          RECLAMAR CUPO
+        </a>
+
+        <a
+          href="#plataforma"
+          class="inline-flex h-12 w-full items-center justify-center rounded-xl border border-white/25 bg-transparent px-7 text-xs font-semibold uppercase tracking-[0.1em] text-text-main transition-colors duration-200 hover:border-white/45 hover:bg-white/[0.05] sm:w-auto"
+        >
+          VER LA PLATAFORMA
+        </a>
+      </div>
+    </div>
+
+    <!-- Product protagonist emerging from green studio light -->
+    <div class="order-1 flex items-center justify-center lg:order-2 lg:col-span-6">
+      <div class="w-full max-w-[420px] lg:max-w-[640px]">
+        <DashboardPreview />
+      </div>
+    </div>
+  </div>
+</section>

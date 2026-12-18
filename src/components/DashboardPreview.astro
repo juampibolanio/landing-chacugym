@@ -1,0 +1,224 @@
+---
+interface Props {
+  screenshotSrc?: string;
+  screenshotAlt?: string;
+}
+
+const {
+  screenshotSrc,
+  screenshotAlt = "Vista previa del panel operativo de ChacuGym",
+} = Astro.props;
+
+const upcomingExpirations = [
+  {
+    member: "Lucía Fernández",
+    plan: "Plan Libre",
+    method: "Mercado Pago",
+    due: "En 2 días",
+    hideOnCompactMobile: false,
+  },
+  {
+    member: "Martín Quiroga",
+    plan: "3 días / sem.",
+    method: "Transferencia",
+    due: "En 3 días",
+    hideOnCompactMobile: false,
+  },
+  {
+    member: "Sofía Peralta",
+    plan: "Plan Mensual",
+    method: "Efectivo",
+    due: "En 5 días",
+    hideOnCompactMobile: true,
+  },
+] as const;
+
+const monthlyBars = [
+  { label: "E", height: 42, current: false },
+  { label: "F", height: 48, current: false },
+  { label: "M", height: 55, current: false },
+  { label: "A", height: 52, current: false },
+  { label: "M", height: 61, current: false },
+  { label: "J", height: 58, current: false },
+  { label: "J", height: 66, current: false },
+  { label: "A", height: 71, current: false },
+  { label: "S", height: 69, current: false },
+  { label: "O", height: 78, current: false },
+  { label: "N", height: 84, current: false },
+  { label: "D", height: 94, current: true },
+] as const;
+---
+
+<figure
+  class="relative"
+  aria-label={screenshotSrc ? screenshotAlt : "Vista previa ilustrativa del panel operativo de ChacuGym"}
+>
+  <div
+    class="dashboard-ambient-glow pointer-events-none absolute -inset-5 -z-10 rounded-[28px] sm:-inset-8"
+    aria-hidden="true"
+  ></div>
+
+  <div class="panel-elevated-shadow relative overflow-hidden rounded-2xl border border-white/[0.12] bg-sidebar">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/60 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    {screenshotSrc ? (
+      <img
+        src={screenshotSrc}
+        alt={screenshotAlt}
+        class="block h-auto w-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+    ) : (
+      <div class="select-none" aria-hidden="true">
+        <!-- App header bar -->
+        <div class="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5 sm:px-5 sm:py-3">
+          <div class="flex items-center gap-2">
+            <img
+              src="/brand/chacugym-logo-mark-64.png"
+              alt=""
+              width="20"
+              height="20"
+              aria-hidden="true"
+              class="h-5 w-5 shrink-0 rounded-[5px] ring-1 ring-white/15"
+            />
+            <span class="font-display text-xs font-semibold tracking-[0.04em] text-text-main sm:text-[13px]">
+              ChacuGym
+            </span>
+            <span class="text-white/20">/</span>
+            <span class="text-[11px] font-medium text-text-muted">
+              Panel operativo
+            </span>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-brand-main/45 bg-brand-surface/70 px-2 py-0.5 text-[10px] font-medium text-brand-accent">
+            <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-brand-accent"></span>
+            <span>Actualización diaria</span>
+          </span>
+        </div>
+
+        <!-- 3-column operational KPI strip -->
+        <div class="grid grid-cols-3 divide-x divide-white/[0.08] border-b border-white/[0.08] bg-obsidian/45">
+          <div class="px-2.5 py-3 sm:px-5 sm:py-4">
+            <p class="text-[10px] font-medium uppercase tracking-[0.06em] text-text-muted sm:text-[11px]">
+              Socios activos
+            </p>
+            <p class="mt-1 whitespace-nowrap font-display text-[15px] font-semibold tracking-tight text-text-main tabular-nums sm:text-2xl">
+              184
+            </p>
+            <p class="mt-0.5 text-[10px] text-text-muted/85 tabular-nums sm:text-[11px]">
+              12 susp. · 6 inact.
+            </p>
+          </div>
+
+          <div class="px-2.5 py-3 sm:px-5 sm:py-4">
+            <p class="text-[10px] font-medium uppercase tracking-[0.06em] text-text-muted sm:text-[11px]">
+              Cobros del mes
+            </p>
+            <p class="mt-1 whitespace-nowrap font-display text-[15px] font-semibold tracking-tight text-text-main tabular-nums sm:text-2xl">
+              $&nbsp;2.480.000
+            </p>
+            <p class="mt-0.5 text-[10px] font-medium text-brand-accent tabular-nums sm:text-[11px]">
+              +11% vs. mes ant.
+            </p>
+          </div>
+
+          <div class="px-2.5 py-3 sm:px-5 sm:py-4">
+            <p class="text-[10px] font-medium uppercase tracking-[0.06em] text-text-muted sm:text-[11px]">
+              Vencen en 5 días
+            </p>
+            <p class="mt-1 whitespace-nowrap font-display text-[15px] font-semibold tracking-tight text-text-main tabular-nums sm:text-2xl">
+              9&nbsp;socios
+            </p>
+            <p class="mt-0.5 text-[10px] font-medium text-brand-accent sm:text-[11px]">
+              Alerta activa
+            </p>
+          </div>
+        </div>
+
+        <!-- Operational detail: upcoming expirations + 12-month revenue -->
+        <div class="space-y-4 px-4 py-3.5 sm:px-5 sm:py-4">
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-text-main/85">
+                Vencimientos próximos (5 días)
+              </span>
+              <span class="text-[10px] font-medium text-text-muted">
+                Vencimiento
+              </span>
+            </div>
+
+            <div class="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-obsidian/55">
+              {upcomingExpirations.map((row) => (
+                <div
+                  class={`${
+                    row.hideOnCompactMobile ? "hidden sm:flex" : "flex"
+                  } items-center justify-between gap-3 px-3 py-2 sm:px-3.5 sm:py-2.5`}
+                >
+                  <div class="min-w-0">
+                    <p class="truncate text-xs font-medium text-text-main sm:text-[13px]">
+                      {row.member}
+                    </p>
+                    <p class="truncate text-[10px] text-text-muted sm:text-[11px]">
+                      {row.plan} · {row.method}
+                    </p>
+                  </div>
+                  <span class="shrink-0 rounded-md border border-brand-main/40 bg-brand-surface/75 px-2 py-0.5 text-[10px] font-medium text-brand-accent tabular-nums sm:text-[11px]">
+                    {row.due}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="hidden rounded-xl border border-white/[0.07] bg-obsidian/55 px-4 py-3.5 sm:block">
+            <div class="mb-3 flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-text-main/85">
+                Recaudación últimos 12 meses
+              </span>
+              <span class="text-[10px] font-medium text-text-muted">
+                Efectivo · Débito · Crédito · Transferencia · Mercado Pago
+              </span>
+            </div>
+
+            <div data-bars class="grid h-20 grid-cols-12 items-end gap-1.5">
+              {monthlyBars.map((bar, index) => (
+                <div class="flex h-full flex-col items-center justify-end gap-1">
+                  <div
+                    class={`chart-bar w-full rounded-t-sm ${
+                      bar.current
+                        ? "border-t border-brand-accent bg-brand-emerald"
+                        : "border-t border-brand-main/60 bg-brand-surface/90"
+                    }`}
+                    style={`height: ${bar.height}%; --bar-delay: ${index * 30}ms;`}
+                  ></div>
+                  <span
+                    class={`text-[9px] font-medium tabular-nums ${
+                      bar.current ? "text-brand-accent" : "text-text-muted/75"
+                    }`}
+                  >
+                    {bar.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-obsidian/80 via-obsidian/25 to-transparent"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  {!screenshotSrc && (
+    <figcaption class="mt-2 text-right text-[11px] text-text-main/60">
+      Vista ilustrativa del panel
+    </figcaption>
+  )}
+</figure>

@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: var(--obsidian);
+  --color-sidebar: var(--sidebar);
+  --color-border-primary: var(--border-primary);
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+
+  --color-brand-main: var(--brand-main);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-logo: var(--brand-logo);
+  --color-brand-accent: var(--brand-accent);
+
+  --color-status-warning-dot: var(--status-warning-dot);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+
+  --color-cta-primary: var(--cta-primary);
+  --color-cta-primary-hover: var(--cta-primary-hover);
+  --color-cta-primary-ink: var(--cta-primary-ink);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Obsidian darks */
+    --obsidian: #111111;
+    --sidebar: #131313;
+    --border-primary: #27272a;
+
+    /* Tinted inks (WCAG 2.1 AA >= 4.5:1 on obsidian & sidebar) */
+    --text-main: #f4f7f5;
+    --text-muted: #a6b5ac;
+
+    /* ChacuGym emerald greens */
+    --brand-surface: #1a2e22;
+    --brand-main: #2d5f43;
+    --brand-emerald: #047857;
+    --brand-logo: #0d7a5a;
+    --brand-accent: #72b591;
+
+    /* RGB channels for shared atmospheric glows & panel shadows */
+    --brand-logo-rgb: 13, 122, 90;
+    --brand-main-rgb: 45, 95, 67;
+    --brand-surface-rgb: 26, 46, 34;
+
+    /* Semantic warning status ("Suspendido") */
+    --status-warning-dot: rgba(252, 211, 77, 0.8);
+    --status-warning-bg: rgba(69, 26, 3, 0.45);
+    --status-warning-text: rgba(253, 230, 138, 0.85);
+
+    /* Solid ivory primary CTA */
+    --cta-primary: #f4f6f4;
+    --cta-primary-hover: #e4ece7;
+    --cta-primary-ink: #111111;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--obsidian);
+    color: var(--text-main);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--obsidian);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(var(--brand-main-rgb), 0.55);
+    color: #f4f7f5;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--obsidian);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-primary);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-main);
+  }
+}
+
+/* Atmospheric emerald studio lighting */
+.hero-atmosphere-mobile {
+  background:
+    radial-gradient(
+      92% 48% at 50% 24%,
+      rgba(var(--brand-logo-rgb), 0.42) 0%,
+      rgba(var(--brand-main-rgb), 0.28) 38%,
+      rgba(var(--brand-surface-rgb), 0.18) 64%,
+      rgba(17, 17, 17, 0) 100%
+    );
+}
+
+.hero-atmosphere-desktop {
+  background:
+    radial-gradient(
+      52% 68% at 72% 46%,
+      rgba(var(--brand-logo-rgb), 0.36) 0%,
+      rgba(var(--brand-main-rgb), 0.22) 38%,
+      rgba(var(--brand-surface-rgb), 0.14) 64%,
+      rgba(17, 17, 17, 0) 86%
+    );
+}
+
+.dashboard-ambient-glow {
+  background: radial-gradient(
+    72% 62% at 50% 34%,
+    rgba(var(--brand-logo-rgb), 0.34) 0%,
+    rgba(var(--brand-main-rgb), 0.2) 44%,
+    rgba(var(--brand-surface-rgb), 0.08) 70%,
+    rgba(17, 17, 17, 0) 100%
+  );
+  filter: blur(28px);
+}
+
+.panel-elevated-shadow {
+  box-shadow:
+    0 32px 90px -18px rgba(0, 0, 0, 0.92),
+    0 0 70px -28px rgba(var(--brand-logo-rgb), 0.38);
+}
+
+.cta-ambient-glow {
+  background: radial-gradient(
+    65% 70% at 50% 0%,
+    rgba(var(--brand-logo-rgb), 0.28) 0%,
+    rgba(var(--brand-main-rgb), 0.14) 45%,
+    rgba(19, 19, 19, 0) 85%
+  );
+}
+
+/* 1. Editorial scroll reveal (only hides below-the-fold items when JS motion is active) */
+html.has-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+html.has-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 2. 12-month animated chart bars */
+[data-bars] .chart-bar {
+  transform-origin: bottom;
+}
+
+html.has-motion [data-bars]:not(.is-visible) .chart-bar {
+  transform: scaleY(0);
+}
+
+html.has-motion [data-bars] .chart-bar {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0ms);
+}
+
+html.has-motion [data-bars].is-visible .chart-bar {
+  transform: scaleY(1);
+}
+
+/* 3. Subtle emerald mouse spotlight on Bento cards (pointer devices only) */
+@media (hover: hover) and (pointer: fine) {
+  .bento-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 280ms ease-out;
+    background: radial-gradient(
+      400px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(var(--brand-logo-rgb), 0.095) 0%,
+      rgba(var(--brand-main-rgb), 0.04) 42%,
+      transparent 72%
+    );
+  }
+
+  .bento-spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* 4. Tab panel transition in #plataforma */
+@keyframes tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel-enter {
+  animation: tab-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 5. Subtle breathing pulse for two live status dots */
+@keyframes dot-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(114, 181, 145, 0.42);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 5px rgba(114, 181, 145, 0);
+  }
+}
+
+.pulse-dot {
+  animation: dot-breathe 2.8s ease-in-out infinite;
+}
+
+/* 6. Tactile micro-interaction on primary RECLAMAR CUPO buttons */
+.btn-primary-tactile {
+  transition:
+    background-color 180ms ease-out,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease-out;
+}
+
+.btn-primary-tactile:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -12px rgba(244, 246, 244, 0.28);
+}
+
+.btn-primary-tactile:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* 7. Selective reduced motion: stop spatial movement & pulse, preserve short color/border feedback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.has-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.has-motion [data-bars]:not(.is-visible) .chart-bar,
+  html.has-motion [data-bars] .chart-bar {
+    transform: scaleY(1);
+    transition: none;
+  }
+
+  .tab-panel-enter {
+    animation: none;
+  }
+
+  .pulse-dot {
+    animation: none;
+    box-shadow: none;
+  }
+
+  .btn-primary-tactile:hover,
+  .btn-primary-tactile:active {
+    transform: none;
+    box-shadow: none;
+  }
+}
