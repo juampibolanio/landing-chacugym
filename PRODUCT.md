@@ -30,6 +30,7 @@ Simplicidad, rapidez y cero papeles, enfocado en la operación real diaria de gi
 ## Capabilities and Constraints
 
 Capacidades reales confirmadas del producto:
+
 - Alta y control de socios con historial y actualización diaria automática de estados (`activo`, `suspendido`, `inactivo`).
 - Planes/membresías con duración flexible y registro de pagos indicando el medio (`efectivo`, `débito`, `crédito`, `transferencia` o `Mercado Pago`).
 - Alertas de vencimientos próximos en los siguientes 5 días para mejorar la retención.
@@ -37,12 +38,14 @@ Capacidades reales confirmadas del producto:
 - Acceso web sin instalación (PC de recepción o celular) y soporte los 7 días de la semana.
 
 Restricciones durables:
+
 - Diseño mobile-first.
 - Cero contenido inventado: no incluir testimonios falsos, logos de gimnasios ficticios, métricas inventadas ni tabla de precios pública.
 - Flujo de contacto/acceso: la acción principal ("Reclamar cupo") apunta a la constante centralizada `CLAIM_SPOT_URL` en `src/config/site.ts` (WhatsApp `+54 9 362 401-4034` con mensaje de lanzamiento).
 - Las vistas previas del producto deben permanecer limpias y fáciles de reemplazar por capturas reales cuando estén disponibles.
 
 Decisiones o insumos aún pendientes (no inventar):
+
 - Logo definitivo de Chacú.IO (para footer), testimonios reales y capturas reales del dashboard.
 
 ## Brand Commitments
@@ -53,7 +56,7 @@ Decisiones o insumos aún pendientes (no inventar):
 
 ## Evidence on Hand
 
-- Logos oficiales de ChacuGym integrados como activos optimizados en `public/brand/` (`chacugym-logo-mark-64.png`, `chacugym-logo-mark.png`, `chacugym-logo-white.png`, verde de marca `#0D7A5A`), `public/favicon.png` y `public/og-chacugym.png`.
+- Logos oficiales de ChacuGym integrados como activos optimizados en `public/brand/` (`chacugym-logo-mark-64.png`, `chacugym-logo-mark.png`, `chacugym-logo-white.png`, verde de marca `#0D7A5A`), `public/favicon.png` y `public/og-chacugym-v2.png`.
 - Validación operativa real confirmada (anónima): un gimnasio en operación diaria gestiona ~300 socios (fichas, planes y estados) en la plataforma. Sin autorización todavía para publicar el nombre del gimnasio ni capturas con datos personales.
 - Ausencias explícitas (no fabricar):
   - Sin logo de Chacú.IO todavía.

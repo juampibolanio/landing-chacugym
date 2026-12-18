@@ -16,7 +16,7 @@ const {
   title = "ChacuGym — Gestión de gimnasios sin planillas ni papeles",
   description = "Ordená socios, cuotas, pagos y vencimientos a 5 días desde una sola pantalla. Plataforma web para gimnasios desarrollada por Chacú.IO.",
   canonical = SITE_URL,
-  ogImage = new URL("/og-chacugym.png", SITE_URL).toString(),
+  ogImage = new URL("/og-chacugym-v2.png", SITE_URL).toString(),
 } = Astro.props;
 ---
 
@@ -67,11 +67,11 @@ const {
     <slot />
     <script>
       const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+        "(prefers-reduced-motion: reduce)",
       ).matches;
 
       const targets = document.querySelectorAll<HTMLElement>(
-        "[data-reveal], [data-bars]"
+        "[data-reveal], [data-bars]",
       );
 
       if (prefersReduced || !("IntersectionObserver" in window)) {
@@ -86,7 +86,7 @@ const {
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+          { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
         );
         targets.forEach((el) => io.observe(el));
       }
@@ -102,7 +102,7 @@ const {
                 card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
                 card.style.setProperty("--my", `${e.clientY - rect.top}px`);
               },
-              { passive: true }
+              { passive: true },
             );
           });
       }
